@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alimentari Scanner Test</title>
+<style>body{margin:0;background:#111;color:#fff;font-family:sans-serif;text-align:center}
+h1{background:#8E1F1F;margin:0;padding:14px;font-size:20px}video{width:100%;max-height:60vh;background:#000}
+button{background:#8E1F1F;color:#fff;border:0;padding:14px 24px;font-size:16px;border-radius:8px;margin:16px}</style>
+</head><body>
+<h1>Camera test</h1>
+<button id="go">Turn on camera</button>
+<video id="v" playsinline muted></video>
+<p id="msg"></p>
+<script>
+document.getElementById('go').onclick = async () => {
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    const v = document.getElementById('v'); v.srcObject = s; await v.play();
+    document.getElementById('msg').textContent = 'Live camera works ✓';
+  } catch (e) { document.getElementById('msg').textContent = 'Blocked: ' + e.name + ' – ' + e.message; }
+};
+</script></body></html>
